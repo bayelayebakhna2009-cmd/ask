@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une question importante 💍</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #c084fc, #f9a8d4);
+  overflow: hidden;
+  text-align: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 430px;
+  padding: 35px 20px;
+  background: rgba(255,255,255,.94);
+  border-radius: 25px;
+  box-shadow: 0 10px 40px #6b214555;
+}
+
+.ring {
+  font-size: 75px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+h1 {
+  color: #b83280;
+  font-size: 27px;
+}
+
+p {
+  color: #6b3157;
+  line-height: 1.6;
+}
+
+.zone {
+  position: relative;
+  height: 150px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .25s;
+}
+
+#yes {
+  background: #ec4899;
+  color: white;
+  position: absolute;
+  left: 8%;
+  top: 25px;
+  z-index: 2;
+}
+
+#no {
+  background: #ddd;
+  color: #444;
+  position: absolute;
+  right: 8%;
+  top: 25px;
+}
+
+#result {
+  display: none;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#result h2 {
+  color: #db2777;
+  font-size: 28px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: rise 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+  <div class="ring">💍</div>
+
+  <h1>J'ai une question pour toi...</h1>
+
+  <p>
+    J'ai longtemps réfléchi à la manière de te poser cette question.
+    Alors, voici le moment...
+  </p>
+
+  <h2 style="color:#be185d">Veux-tu épouser Birame ? ❤️</h2>
+
+  <div class="zone" id="zone">
+    <button id="yes" onclick="sayYes()">OUI ❤️</button>
+    <button id="no" onclick="sayNo()">NON 🙈</button>
+  </div>
+
+  <p id="hint">Choisis avec ton cœur... 👀</p>
+</div>
+
+<script>
+let clicks = 0;
+let scale = 1;
+
+const yes = document.getElementById("yes");
+const zone = document.getElementById("zone");
+
+function sayYes() {
+  clicks++;
+  scale += 0.18;
+
+  yes.style.transform = `scale(${scale})`;
+
+  const maxX = zone.clientWidth - yes.offsetWidth * scale;
+  const maxY = zone.clientHeight - yes.offsetHeight * scale;
+
+  const x = Math.random() * Math.max(0, maxX);
+  const y = Math.random() * Math.max(0, maxY);
+
+  yes.style.left = x + "px";
+  yes.style.top = y + "px";
+
+  document.getElementById("hint").textContent =
+    "OUI grandit... encore un petit effort ! 😂❤️";
+
+  if (clicks >= 6) {
+    document.getElementById("main").innerHTML = `
+      <div class="ring">💍❤️💍</div>
+      <h1>ALORS C'EST OUI ?!</h1>
+      <h2>Birame a une question de plus...</h2>
+      <p>
+        Si tu as choisi OUI, alors que cette petite surprise
+        soit le début d'une belle histoire.
+      </p>
+      <h1>Félicitations ! ❤️</h1>
+      <p>Une question, un sourire et beaucoup de bonheur !</p>
+    `;
+    celebrate();
+  }
+}
+
+function sayNo() {
+  document.getElementById("hint").textContent =
+    "Pas de souci, le choix t'appartient ! ❤️";
+}
+
+function celebrate() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["❤️","💖","💕","💍","✨"][
+      Math.floor(Math.random()*5)
+    ];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
